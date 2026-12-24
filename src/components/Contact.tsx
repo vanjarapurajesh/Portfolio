@@ -30,11 +30,8 @@ export default function Contact() {
       showToast('Please fill out all required fields.');
       return;
     }
-    const button = (event.nativeEvent as SubmitEvent).submitter;
-    if (button?.getAttribute('value') !== 'provider') {
-      event.preventDefault();
-      window.location.href = 'mailto:' + personalInfo.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft);
-    }
+    event.preventDefault();
+    window.location.href = 'mailto:' + personalInfo.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft);
   };
 
   return (
@@ -147,9 +144,7 @@ export default function Contact() {
                 Send a Message
               </h3>
 
-              <form onSubmit={handleSubmit} action={`https://formsubmit.co/${import.meta.env.VITE_FORMSUBMIT_EMAIL?.trim() || personalInfo.email}`} method="post" target="_blank" rel="noopener" className="space-y-4">
-                  <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
-                  <input type="hidden" name="_subject" value={`Portfolio Contact: ${subject}`} />
+              <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Name field */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -227,17 +222,6 @@ export default function Contact() {
                   <p className="text-sm text-slate-300 leading-relaxed">
                     Press Send in your email app to finish. If it does not open, copy your message and email {personalInfo.email}.
                   </p>
-                  <div className="flex flex-wrap items-center gap-4 text-sm">
-                    <button type="button" className="text-cyan-300 underline" onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(subject + '\n\n' + draft);
-                        showToast('Message copied.');
-                      } catch {
-                        showToast('Select your message and copy it manually.');
-                      }
-                    }}>Copy message</button>
-                    <button type="submit" value="provider" className="text-slate-200 underline">Try FormSubmit in a new tab</button>
-                  </div>
               </form>
 
             </div>

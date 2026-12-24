@@ -23,10 +23,17 @@ export default function Contact() {
     setTimeout(() => setToastMessage(null), 5000);
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const draft = message + '\n\n' + name + ' | ' + email;
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     if (![name,email,subject,message].every(value => value.trim())) {
       event.preventDefault();
       showToast('Please fill out all required fields.');
+      return;
+    }
+    const button = (event.nativeEvent as SubmitEvent).submitter;
+    if (button?.getAttribute('value') !== 'provider') {
+      event.preventDefault();
+      window.location.href = 'mailto:' + personalInfo.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft);
     }
   };
 
@@ -43,7 +50,7 @@ export default function Contact() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 through-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            Got an opening, a freelance proposal, or a general engineering query? Drop a message directly below, and I will get back to you!
+            Got an opening, a freelance proposal, or a general engineering query? Write your message below and send it from your email app.
           </p>
         </div>
 
@@ -212,15 +219,25 @@ export default function Contact() {
 
                       className="w-full h-11 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 hover:from-blue-500 hover:to-cyan-400 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-500/25 flex items-center justify-center space-x-2 group transition-all"
                     >
-                      <span>Send Message</span>
+                      <span>Open email draft</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </div>
 
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Complete your submission in the new tab. If it doesn't open,{' '}
-                    <a className="underline text-cyan-300" href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + '\n\n' + name + ' | ' + email)}`}>send by email</a>.
+                    Press Send in your email app to finish. If it does not open, copy your message and email {personalInfo.email}.
                   </p>
+                  <div className="flex flex-wrap items-center gap-4 text-sm">
+                    <button type="button" className="text-cyan-300 underline" onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(subject + '\n\n' + draft);
+                        showToast('Message copied.');
+                      } catch {
+                        showToast('Select your message and copy it manually.');
+                      }
+                    }}>Copy message</button>
+                    <button type="submit" value="provider" className="text-slate-200 underline">Try FormSubmit in a new tab</button>
+                  </div>
               </form>
 
             </div>

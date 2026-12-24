@@ -5,32 +5,32 @@ export default function About() {
     {
       icon: <GraduationCap className="w-5 h-5 text-blue-400" />,
       title: 'B.Tech CSE Graduate',
-      description: 'Acquired strong foundational standards in Computer Science & Engineering throughout core academic studies.'
+      description: 'Graduated from Aditya Institute of Technology and Management in 2026 with a CGPA of 7.44.'
     },
     {
       icon: <Code2 className="w-5 h-5 text-cyan-400" />,
       title: 'Python Programmer',
-      description: 'Enthusiastic developer focusing heavily on backend design, scripting automation, and API crafting.'
+      description: 'Built a movie booking application with Flask and completed Python projects at CodSoft.'
     },
     {
       icon: <CloudSnow className="w-5 h-5 text-blue-400" />,
       title: 'Cloud Enthusiast',
-      description: 'Hands-on training deploying serverless Lambda triggers, S3 stores, and configuring resilient EC2 architectures.'
+      description: 'Deployed and tested applications on AWS during my SmartBridge internship.'
     },
     {
       icon: <Globe className="w-5 h-5 text-cyan-400" />,
       title: 'Practical Builder',
-      description: 'Passionate about turning specifications into production ready code, fully tested and optimized.'
+      description: 'Built OpenDraft to help job seekers create and download résumés for free.'
     },
     {
       icon: <Settings className="w-5 h-5 text-blue-400" />,
-      title: 'Continuous Learner',
-      description: 'Frequently exploring emerging cloud advancements, post-quantum cryptography, and AI structures.'
+      title: 'Machine Learning',
+      description: 'Applied machine learning concepts to Python projects at Maincrafts Technology.'
     },
     {
       icon: <Cpu className="w-5 h-5 text-cyan-400" />,
-      title: 'Scalable System Designer',
-      description: 'Aiming to construct clean, modular software products utilizing proven industry standard practices.'
+      title: 'Application Security',
+      description: 'Built a JavaFX prototype for encrypted messages and file transfers.'
     }
   ];
 
@@ -45,7 +45,7 @@ export default function About() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            I am a Software Engineer and Python Developer focused on translating abstract ideas into powerful, robust cloud-backed applications. Here is what defines my engineering journey.
+            I’m a Python developer and aspiring ML engineer interested in web applications, cloud computing and machine learning.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function About() {
               Interested in collaborating in tech squads?
             </h4>
             <p className="text-slate-400 text-xs sm:text-sm font-light">
-              I am actively looking for junior Software Engineer, Python Developer, or Cloud Associate positions.
+              I’m looking for entry-level opportunities in Python development and machine learning.
             </p>
           </div>
           <button

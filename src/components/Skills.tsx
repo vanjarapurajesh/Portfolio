@@ -58,7 +58,7 @@ export default function Skills() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            I believe in developing deep competency. Here is a granular view of my dynamic programming index, database configuration skills, cloud metrics, and modern software development concepts.
+            The languages, frameworks and tools I used across my projects and internships.
           </p>
         </div>
 

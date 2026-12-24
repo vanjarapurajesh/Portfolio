@@ -11,7 +11,6 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  level: number; // percentage
   category: 'languages' | 'frontend' | 'backend' | 'databases' | 'cloud' | 'tools' | 'os' | 'concepts';
 }
 

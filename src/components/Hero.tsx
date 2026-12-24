@@ -5,7 +5,7 @@ import { personalInfo } from '../data';
 export default function Hero() {
   const roles = [
     'Python Developer',
-    'Software Engineer',
+    'Aspiring ML Engineer',
     'Cloud Enthusiast',
     'Lifelong Learner'
   ];

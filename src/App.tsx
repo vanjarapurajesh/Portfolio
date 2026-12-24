@@ -86,7 +86,7 @@ export default function App() {
                 Vanjarapu Rajesh
               </span>
               <p className="text-xs text-slate-500 font-mono tracking-wide">
-                Python Developer | Aspiring Software Engineer
+                Python Developer | Aspiring ML Engineer
               </p>
             </div>
 

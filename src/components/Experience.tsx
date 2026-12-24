@@ -16,7 +16,7 @@ export default function Experience() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            Bringing practical, real-world industry experience designing cloud services and constructing secure software pipelines.
+            My internships covered AWS deployment, Python development and applied machine learning.
           </p>
         </div>
 
@@ -41,7 +41,7 @@ export default function Experience() {
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-300">
                     <span className="font-semibold text-sm text-cyan-400">{job.organization}</span>
                     <span className="text-xs text-slate-600 font-bold">•</span>
-                    <span className="text-xs text-slate-400 font-mono tracking-wide">Enterprise Internship</span>
+                    <span className="text-xs text-slate-400 font-mono tracking-wide">Internship</span>
                   </div>
                 </div>
 

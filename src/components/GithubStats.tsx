@@ -27,7 +27,7 @@ export default function GithubStats() {
           login: data.login,
           public_repos: data.public_repos || 14,
           followers: data.followers || 4,
-          bio: data.bio || 'Python Developer | Aspiring Software Engineer',
+          bio: data.bio || 'Python Developer | Aspiring ML Engineer',
           avatar_url: data.avatar_url || ''
         });
         setLoading(false);
@@ -46,10 +46,10 @@ export default function GithubStats() {
       });
   }, []);
 
-  const mockRepos = [
-    { name: 'MovieMagic', desc: 'Online Ticket Booking Web App in Python, Flask & DynamoDB', lang: 'Python', stars: 2, forks: 1 },
-    { name: 'QuantumSecureChat', desc: 'Secure Messaging System with BB84 Quantum Key simulation', lang: 'Java', stars: 1, forks: 0 },
-    { name: 'aws-cloud-deployment', desc: 'Repository representing Lambda handlers and S3 bucket sync scripts', lang: 'Python', stars: 1, forks: 0 }
+  const featuredRepos = [
+    { name: 'MovieMagic', repo: 'movieMagic', desc: 'Movie ticket booking with Flask and DynamoDB', lang: 'Python' },
+    { name: 'Quantum Framework', repo: 'QUANTUM-ENHANCED-DATA-FRAME-WORK', desc: 'Encrypted messaging with JavaFX', lang: 'Java' },
+    { name: 'OpenDraft', repo: 'OpenDraft', desc: 'AI-powered résumé builder', lang: 'JavaScript' }
   ];
 
   const languages = [
@@ -183,11 +183,11 @@ export default function GithubStats() {
                 Repository Highlights
               </h4>
               <div className="space-y-3.5">
-                {mockRepos.map((repo) => (
+                {featuredRepos.map((repo) => (
                   <div key={repo.name} className="flex items-center justify-between">
                     <div>
                       <a
-                        href={`https://github.com/${username}/${repo.name}`}
+                        href={`https://github.com/${username}/${repo.repo}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-mono text-xs font-bold text-white hover:text-cyan-400 transition-colors"

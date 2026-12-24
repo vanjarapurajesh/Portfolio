@@ -42,7 +42,7 @@ export default function Projects() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            Each project is built to answer real architecture metrics: responsive client engineering, post-quantum safety measures, and AWS distributed resource mapping.
+          My projects cover secure messaging, AI-assisted résumé writing and cloud-based ticket booking.
           </p>
         </div>
 
@@ -91,14 +91,14 @@ export default function Projects() {
                       Specifications
                     </button>
                     <button
-                      onClick={() => toggleScreen(project.id, 'demo')}
+                      onClick={() => project.liveUrl ? window.open(project.liveUrl, '_blank', 'noopener,noreferrer') : toggleScreen(project.id, 'demo')}
                       className={`px-2.5 py-1 rounded text-[10px] font-mono leading-none tracking-wider uppercase transition-colors ${
                         currentView === 'demo'
                           ? 'bg-blue-600/90 text-white font-bold'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      Live Sandbox
+                      {project.liveUrl ? 'Live Site' : 'Live Sandbox'}
                     </button>
                   </div>
                 </div>
@@ -165,11 +165,11 @@ export default function Projects() {
                       </button>
                     ) : (
                       <button
-                        onClick={() => toggleScreen(project.id, 'demo')}
+                        onClick={() => project.liveUrl ? window.open(project.liveUrl, '_blank', 'noopener,noreferrer') : toggleScreen(project.id, 'demo')}
                         className="inline-flex items-center space-x-1.5 text-xs text-cyan-400 hover:text-white group transition-colors cursor-pointer"
                       >
                         <Sliders className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" />
-                        <span>Launch Interactive Sandbox</span>
+                        <span>{project.liveUrl ? 'Launch OpenDraft' : 'Launch Interactive Sandbox'}</span>
                       </button>
                     )}
 

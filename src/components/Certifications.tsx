@@ -15,7 +15,7 @@ export default function Certifications() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            Verified proof of engineering capabilities, including global cloud credentials, academic internet-of-things certifications, and peer-reviewed research publications.
+            My certifications, project work and published research.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default function Certifications() {
 
               <div>
                 <h4 className="font-display font-black text-sm text-white leading-normal">
-                  "Comparative Analysis of LLM Performance: ChatGPT vs. DeepSeek"
+                  ChatGPT and DeepSeek compared
                 </h4>
                 <p className="text-[11px] font-mono text-slate-500 mt-1">
                   Published in peer-reviewed journal: IRJMETS
@@ -78,7 +78,7 @@ export default function Certifications() {
               </div>
 
               <p className="text-slate-400 text-xs leading-relaxed font-light">
-                Co-authored and published structural research on conversational context metrics, raw reasoning synthesis accuracy, and processing feedback latency comparisons between modern model families.
+                {achievementsList[0]}
               </p>
 
               <div className="pt-2 border-t border-slate-900/60 flex items-center justify-between">

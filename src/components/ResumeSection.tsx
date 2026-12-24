@@ -1,5 +1,5 @@
 import { Phone, Mail, Linkedin, Github, MapPin, FileText, Award, Star, BookOpen, Briefcase, Zap, Heart } from 'lucide-react';
-import { personalInfo, educationList, experienceList, certificationsList, achievementsList, softSkills, languagesList, interestsList } from '../data';
+import { personalInfo, projectsList, educationList, experienceList, certificationsList, achievementsList, softSkills, languagesList, interestsList } from '../data';
 
 export default function ResumeSection() {
   return (
@@ -17,7 +17,7 @@ export default function ResumeSection() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            Below is the high-fidelity render of your professional resume.
+            My education, technical skills, internships and projects.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default function ResumeSection() {
                 <div className="flex items-start">
                   <span className="font-semibold text-slate-200 w-40 shrink-0 font-mono text-[11px] sm:text-[12px]">Programming Languages</span>
                   <span className="text-slate-500 mr-2">:</span>
-                  <span className="text-slate-300">Python, Java (Basics), C</span>
+                  <span className="text-slate-300">Python, Java, SQL</span>
                 </div>
                 
                 <div className="flex items-start">
@@ -139,7 +139,7 @@ export default function ResumeSection() {
                 <div className="flex items-start">
                   <span className="font-semibold text-slate-200 w-40 shrink-0 font-mono text-[11px] sm:text-[12px]">Databases</span>
                   <span className="text-slate-500 mr-2">:</span>
-                  <span className="text-slate-300">MySQL, AWS DynamoDB</span>
+                  <span className="text-slate-300">MySQL, Amazon DynamoDB</span>
                 </div>
 
                 <div className="flex items-start">
@@ -151,7 +151,7 @@ export default function ResumeSection() {
                 <div className="flex items-start">
                   <span className="font-semibold text-slate-200 w-40 shrink-0 font-mono text-[11px] sm:text-[12px]">Tools & Platforms</span>
                   <span className="text-slate-500 mr-2">:</span>
-                  <span className="text-slate-300">Git, GitHub, MS Word, MS Excel, MS PowerPoint</span>
+                  <span className="text-slate-300">Git, GitHub, VS Code, MS Word, MS Excel, MS PowerPoint</span>
                 </div>
 
                 <div className="flex items-start">
@@ -175,19 +175,23 @@ export default function ResumeSection() {
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-400 border-b border-white/10 pb-1 mb-3">
               Internship Experience
             </h4>
-            <div className="relative pl-3 border-l-2 border-blue-500/30 text-[11.5px] sm:text-[12.5px]">
+            <div className="space-y-5">
+            {experienceList.map(job => (
+            <div key={job.organization} className="relative pl-3 border-l-2 border-blue-500/30 text-[11.5px] sm:text-[12.5px]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 font-bold text-white">
-                <span>AWS Cloud Intern | SmartBridge Educational Services (Remote)</span>
-                <span className="font-mono text-[10px] sm:text-[11px] font-normal text-slate-400 shrink-0">May 2025 – Aug 2025</span>
+                <span>{job.role} | {job.organization}</span>
+                <span className="font-mono text-[10px] sm:text-[11px] font-normal text-slate-400 shrink-0">{job.duration}</span>
               </div>
               <ul className="space-y-1.5 text-slate-300">
-                {experienceList[0]?.responsibilities.map((bullet, idx) => (
+                {job.responsibilities.map((bullet, idx) => (
                   <li key={idx} className="flex items-start">
                     <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
                     <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
+            </div>
+            ))}
             </div>
           </div>
 
@@ -197,73 +201,24 @@ export default function ResumeSection() {
               Projects
             </h4>
             <div className="space-y-5 text-[11.5px] sm:text-[12.5px]">
-              
-              {/* Project 1 */}
-              <div>
+              {projectsList.map((project, index) => (
+              <div key={project.id}>
                 <div className="flex justify-between items-start font-bold text-white">
-                  <span>1. MovieMagic – Online Movie Ticket Booking Web Application</span>
-                  <span className="font-mono text-[10px] sm:text-[11px] font-normal text-slate-400 shrink-0">2025</span>
+                  <span>{index + 1}. {project.title}</span>
                 </div>
                 <p className="text-[10.5px] sm:text-[11.5px] text-blue-400 font-mono mt-0.5 mb-2 font-semibold uppercase">
-                  Technologies: Python, Flask, HTML, CSS, AWS DynamoDB, AWS SNS
+                  Technologies: {project.technologies.join(', ')}
                 </p>
                 <ul className="space-y-1 text-slate-300">
-                  <li className="flex items-start">
+                  {project.features.map(feature => (
+                  <li key={feature} className="flex items-start">
                     <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Developed a full-stack movie ticket booking application focused on Telugu cinema.</span>
+                    <span>{feature}</span>
                   </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Implemented real-time seat booking and availability tracking using AWS DynamoDB.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Integrated SMS and email notifications using AWS SNS.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Designed a responsive and user-friendly interface.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Implemented secure authentication and booking management features.</span>
-                  </li>
+                  ))}
                 </ul>
               </div>
-
-              {/* Project 2 */}
-              <div>
-                <div className="flex justify-between items-start font-bold text-white">
-                  <span>2. QuantumSecureChat – Secure Messaging System</span>
-                  <span className="font-mono text-[10px] sm:text-[11px] font-normal text-slate-400 shrink-0">2025</span>
-                </div>
-                <p className="text-[10.5px] sm:text-[11.5px] text-blue-400 font-mono mt-0.5 mb-2 font-semibold uppercase">
-                  Technologies: Java, AES Encryption, BB84 QKD Simulation
-                </p>
-                <ul className="space-y-1 text-slate-300">
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Developed a secure messaging framework using AES encryption techniques.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Implemented BB84 Quantum Key Distribution simulation for secure key generation.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Enabled secure transfer of text and multimedia files.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Designed a user-friendly desktop interface for encrypted communication.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-400 mr-2 shrink-0 select-none">•</span>
-                    <span>Demonstrated concepts of post-quantum secure communication.</span>
-                  </li>
-                </ul>
-              </div>
-
+              ))}
             </div>
           </div>
 

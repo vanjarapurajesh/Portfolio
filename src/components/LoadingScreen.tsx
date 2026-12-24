@@ -82,7 +82,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           VANJARAPU RAJESH
         </h2>
         <p className="text-xs text-blue-400 font-mono tracking-widest uppercase mb-8 select-none">
-          Software Engineer Portfolio
+          Python Developer Portfolio
         </p>
 
         {/* Console / Log area */}

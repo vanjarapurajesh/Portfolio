@@ -1,122 +1,144 @@
-import { Project, Skill, Experience, Education, Certification } from './types';
+import type { Project, Skill, Experience, Education, Certification } from './types';
 
 export const personalInfo = {
   name: 'VANJARAPU RAJESH',
-  title: 'PYTHON DEVELOPER | ASPIRING SOFTWARE ENGINEER',
-  tagline: 'Passionate about software engineering, scalable applications, and continuous learning.',
+  title: 'PYTHON DEVELOPER | ASPIRING ML ENGINEER',
+  tagline: 'I build Python applications and explore machine learning.',
   email: 'rajeshvanjarapu5@gmail.com',
   phone: '+91-9346345700',
-  location: 'Andhra Pradesh, India',
+  location: 'Srikakulam, India',
   github: 'https://github.com/vanjarapurajesh',
   linkedin: 'https://linkedin.com/in/vanjarapurajesh',
   resumeFileName: 'MYRESUME.pdf',
-  introduction: 'Computer Science Engineering graduate with hands-on experience in Python, Flask, AWS Cloud Services, and web application development. Skilled in developing cloud-based applications using AWS DynamoDB, EC2, Lambda, SNS, and IAM. Passionate about software engineering, scalable applications, and continuous learning. Seeking an entry-level Software Developer role where I can contribute, learn, and grow professionally.'
+  introduction: 'I’m a Computer Science and Engineering graduate from Srikakulam. I built OpenDraft to help job seekers create résumés for free, and MovieMagic to explore how a booking system handles seat availability and notifications. My internships gave me hands-on experience with Python, AWS and machine learning.'
 };
 
 export const skillsList: Skill[] = [
   // Programming Languages
-  { name: 'Python', level: 90, category: 'languages' },
-  { name: 'Java (Basics)', level: 80, category: 'languages' },
-  { name: 'C', level: 75, category: 'languages' },
+  { name: 'Python', category: 'languages' },
+  { name: 'Java', category: 'languages' },
+  { name: 'SQL', category: 'languages' },
   
   // Frontend Technologies
-  { name: 'HTML5', level: 85, category: 'frontend' },
-  { name: 'CSS3', level: 80, category: 'frontend' },
-  { name: 'JavaScript', level: 75, category: 'frontend' },
+  { name: 'HTML5', category: 'frontend' },
+  { name: 'CSS3', category: 'frontend' },
+  { name: 'JavaScript', category: 'frontend' },
 
   // Backend & Frameworks
-  { name: 'Flask', level: 85, category: 'backend' },
+  { name: 'Flask', category: 'backend' },
   
   // Databases
-  { name: 'MySQL', level: 80, category: 'databases' },
-  { name: 'AWS DynamoDB', level: 85, category: 'databases' },
+  { name: 'MySQL', category: 'databases' },
+  { name: 'Amazon DynamoDB', category: 'databases' },
   
   // Cloud & DevOps
-  { name: 'AWS EC2', level: 85, category: 'cloud' },
-  { name: 'AWS S3', level: 85, category: 'cloud' },
-  { name: 'AWS Lambda', level: 80, category: 'cloud' },
-  { name: 'AWS SNS', level: 80, category: 'cloud' },
-  { name: 'AWS IAM', level: 80, category: 'cloud' },
-  { name: 'AWS CloudWatch', level: 75, category: 'cloud' },
+  { name: 'AWS EC2', category: 'cloud' },
+  { name: 'AWS S3', category: 'cloud' },
+  { name: 'AWS Lambda', category: 'cloud' },
+  { name: 'AWS SNS', category: 'cloud' },
+  { name: 'AWS IAM', category: 'cloud' },
+  { name: 'AWS CloudWatch', category: 'cloud' },
   
   // Tools & Platforms
-  { name: 'Git', level: 85, category: 'tools' },
-  { name: 'GitHub', level: 90, category: 'tools' },
-  { name: 'Microsoft Word', level: 75, category: 'tools' },
-  { name: 'Microsoft Excel', level: 75, category: 'tools' },
-  { name: 'Microsoft PowerPoint', level: 80, category: 'tools' },
+  { name: 'VS Code', category: 'tools' },
+  { name: 'Git', category: 'tools' },
+  { name: 'GitHub', category: 'tools' },
+  { name: 'Microsoft Word', category: 'tools' },
+  { name: 'Microsoft Excel', category: 'tools' },
+  { name: 'Microsoft PowerPoint', category: 'tools' },
   
   // Operating Systems
-  { name: 'Windows', level: 90, category: 'os' },
-  { name: 'Linux', level: 85, category: 'os' },
+  { name: 'Windows', category: 'os' },
+  { name: 'Linux', category: 'os' },
   
   // Concepts
-  { name: 'OOP', level: 85, category: 'concepts' },
-  { name: 'REST APIs', level: 85, category: 'concepts' },
-  { name: 'Data Structures', level: 80, category: 'concepts' }
+  { name: 'OOP', category: 'concepts' },
+  { name: 'REST APIs', category: 'concepts' },
+  { name: 'Data Structures', category: 'concepts' }
 ];
 
 export const experienceList: Experience[] = [
+  {
+    role: 'Artificial Intelligence & Machine Learning Intern',
+    organization: 'Maincrafts Technology (Remote)',
+    duration: 'Aug 2026 – Sep 2026',
+    responsibilities: [
+      'Applied machine learning concepts to practical projects and used Python to solve programming problems.'
+    ]
+  },
+  {
+    role: 'Python Programming Intern',
+    organization: 'CodSoft (Remote)',
+    duration: 'Nov 2025 – Dec 2025',
+    responsibilities: [
+      'Built Python applications during a four-week virtual internship.',
+      'Completed five or more programming tasks and debugged the applications to improve their functionality.'
+    ]
+  },
   {
     role: 'AWS Cloud Intern',
     organization: 'SmartBridge Educational Services (Remote)',
     duration: 'May 2025 – Aug 2025',
     responsibilities: [
-      'Deployed and managed web applications using AWS EC2, S3, and Lambda.',
-      'Configured IAM roles and monitored cloud resources using CloudWatch.',
-      'Worked with DynamoDB for secure and scalable cloud data storage.',
-      'Gained hands-on experience in cloud infrastructure and serverless architecture.',
-      'Collaborated on cloud-based solutions following industry best practices.'
+      'Deployed and tested web applications using EC2, S3, Lambda, DynamoDB and CloudWatch.',
+      'Identified 10+ application and performance issues and managed 100+ test records.'
     ]
   }
 ];
 
 export const projectsList: Project[] = [
   {
-    id: 'moviemagic',
-    title: 'MovieMagic – Online Movie Ticket Booking Web Application',
-    description: 'Developed a full-stack movie ticket booking application focused on Telugu cinema.',
-    technologies: ['Python', 'Flask', 'HTML', 'CSS', 'AWS DynamoDB', 'AWS SNS'],
+    id: 'quantumsecurechat',
+    title: 'Quantum-Enhanced Secured Data Framework',
+    description: 'A JavaFX desktop prototype for encrypted messaging and file transfers.',
+    technologies: ['Java', 'JavaFX', 'AES', 'BB84 simulation', 'Post-quantum cryptography'],
     features: [
-      'Developed a full-stack movie ticket booking application focused on Telugu cinema.',
-      'Implemented real-time seat booking and availability tracking using AWS DynamoDB.',
-      'Integrated SMS and email notifications using AWS SNS.',
-      'Designed a responsive and user-friendly interface.',
-      'Implemented secure authentication and booking management features.'
+      'Combined a BB84 key distribution simulation with AES encryption and explored post-quantum cryptography concepts.',
+      'Supported text messages, multimedia and encrypted files in a JavaFX interface.',
+      'Measured encryption and decryption times across file sizes and used SHA-256 to process entropy for key generation.'
     ],
-    githubUrl: 'https://github.com/vanjarapurajesh/MovieMagic',
-    liveUrl: '#moviemagic'
+    githubUrl: 'https://github.com/vanjarapurajesh/QUANTUM-ENHANCED-DATA-FRAME-WORK'
   },
   {
-    id: 'quantumsecurechat',
-    title: 'QuantumSecureChat – Secure Messaging System',
-    description: 'Developed a secure messaging framework using AES encryption techniques.',
-    technologies: ['Java', 'AES Encryption', 'BB84 QKD Simulation'],
+    id: 'opendraft',
+    title: 'OpenDraft – AI-Powered Resume Builder',
+    description: 'A free résumé builder with live previews and writing assistance that runs in the browser.',
+    technologies: ['JavaScript', 'Node.js', 'HTML5', 'CSS3', 'WebLLM', 'Supabase', 'PostgreSQL', 'Brevo SMTP', 'GitHub', 'Render'],
     features: [
-      'Developed a secure messaging framework using AES encryption techniques.',
-      'Implemented BB84 Quantum Key Distribution simulation for secure key generation.',
-      'Enabled secure transfer of text and multimedia files.',
-      'Designed a user-friendly desktop interface for encrypted communication.',
-      'Demonstrated concepts of post-quantum secure communication.'
+      'Built customizable templates, real-time previews and ATS keyword analysis.',
+      'Integrated Supabase authentication and PostgreSQL to save résumés in user accounts.',
+      'Configured Brevo SMTP for email verification and password recovery.',
+      'Added browser-based AI writing assistance and PDF, DOCX, JSON and TXT exports.'
     ],
-    githubUrl: 'https://github.com/vanjarapurajesh/QuantumSecureChat',
-    liveUrl: '#quantumsecurechat'
+    githubUrl: 'https://github.com/vanjarapurajesh/OpenDraft',
+    liveUrl: 'https://0pendraft.vercel.app/'
+  },
+  {
+    id: 'moviemagic',
+    title: 'MovieMagic – Online Movie Ticket Booking System',
+    description: 'A Flask application for browsing movies, choosing seats and confirming bookings.',
+    technologies: ['Python', 'Flask', 'AWS EC2', 'Amazon DynamoDB', 'AWS SNS'],
+    features: [
+      'Built the movie listings, seat selection and booking confirmation screens.',
+      'Tracked seat availability and bookings in DynamoDB using 100+ test records.',
+      'Deployed the app on EC2 and configured SNS notifications for 50+ test bookings.'
+    ],
+    githubUrl: 'https://github.com/vanjarapurajesh/movieMagic'
   }
 ];
 
 export const certificationsList: Certification[] = [
   { title: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services' },
-  { title: 'NPTEL – Introduction to Internet of Things', issuer: 'IIT Kharagpur' },
-  { title: 'Ethical Hacking & Cyber Security', issuer: 'Supraja Technologies' },
-  { title: 'Data Analysis using Python & Web Development using Django', issuer: 'APSSDC' },
-  { title: 'Cloud Computing Fundamentals', issuer: 'Google Cloud' }
+  { title: 'Introduction to Internet of Things (NPTEL)', issuer: 'IIT Kharagpur' },
+  { title: 'Cloud Computing Fundamentals and Generative AI', issuer: 'Google Cloud' },
+  { title: 'Data Structures and Algorithms', issuer: 'GeeksforGeeks' },
+  { title: 'Build with Codex', issuer: 'GeeksforGeeks' },
+  { title: 'Data Analytics Job Simulation', issuer: 'Deloitte' }
 ];
 
 export const achievementsList: string[] = [
-  'Published a peer-reviewed research paper comparing ChatGPT and DeepSeek (IRJMETS, 2025).',
-  'Participated in environmental awareness and tree-planting initiatives.',
-  'Continuously improving Python, Cloud Computing, and Software Development skills.',
-  'Actively exploring emerging technologies and software engineering practices.'
+  'Published a peer-reviewed research paper comparing ChatGPT and DeepSeek.',
+  'Built a movie booking application with Python, Flask and AWS and a secure messaging prototype in JavaFX.'
 ];
 
 export const educationList: Education[] = [

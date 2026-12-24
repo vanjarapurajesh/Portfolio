@@ -2,7 +2,50 @@ import { useEffect, useState } from 'react';
 import { Github, Linkedin, ArrowRight, FileText, Terminal, Sparkles, Cloud, Shield } from 'lucide-react';
 import { personalInfo } from '../data';
 
+function useDepth() {
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+    const portrait = document.querySelector<HTMLElement>('.depth-stage');
+    let active: HTMLElement | null = null;
+    let frame = 0;
+    function reset() {
+      cancelAnimationFrame(frame);
+      active?.style.removeProperty('--pitch');
+      active?.style.removeProperty('--yaw');
+      active = null;
+    }
+    function track(event: PointerEvent) {
+      if (!motion.matches || event.pointerType === 'touch' || !(event.target instanceof Element)) return;
+      const el = event.target.closest('#home') ? portrait :
+        event.target.closest<HTMLElement>('.skill-tile, #projects .glass');
+      if (active !== el) reset();
+      if (!el) return;
+      active = el;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const limit = el === portrait ? 13 : 4;
+        const angle = (n: number) => Math.min(1,Math.max(-1,n)) * limit + 'deg';
+        el.style.setProperty('--yaw',angle((event.clientX - rect.left) * 2 / rect.width - 1));
+        el.style.setProperty('--pitch',angle(1 - (event.clientY - rect.top) * 2 / rect.height));
+      });
+    }
+    window.addEventListener('pointermove',track);
+    document.documentElement.addEventListener('pointerleave',reset);
+    window.addEventListener('scroll', reset, {passive: true});
+    motion.addEventListener('change', reset);
+    return () => {
+      reset();
+      window.removeEventListener('pointermove',track);
+      document.documentElement.removeEventListener('pointerleave',reset);
+      window.removeEventListener('scroll',reset);
+      motion.removeEventListener('change',reset);
+    };
+  }, []);
+}
+
 export default function Hero() {
+  useDepth();
   const roles = [
     'Python Developer',
     'Aspiring ML Engineer',
@@ -150,7 +193,7 @@ export default function Hero() {
         </div>
 
         {/* Profile/Image Graphic Right */}
-        <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2 relative">
+        <div className="depth-stage lg:col-span-5 flex justify-center items-center order-1 lg:order-2 relative">
           
           {/* Animated floating tech bubbles around profile */}
           <div className="absolute top-4 left-6 z-20 animate-float bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-blue-500/30 flex items-center space-x-1.5 shadow-lg select-none">
@@ -175,7 +218,8 @@ export default function Hero() {
 
           {/* Profile Circle Frame */}
           <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full flex justify-center items-center">
-            {/* Pulsing Back Glow grids */}
+            <div aria-hidden="true" className="orbit"><span /></div>
+            <div aria-hidden="true" className="orbit orbit-alt"><span /></div>
             <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 opacity-20 blur-2xl animate-pulse" style={{ animationDuration: '4s' }} />
 
             {/* Glowing Border Circle */}

@@ -23,15 +23,45 @@ export default function Contact() {
     setTimeout(() => setToastMessage(null), 5000);
   };
 
-  const draft = message + '\n\n' + name + ' | ' + email;
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    if (![name,email,subject,message].every(value => value.trim())) {
-      event.preventDefault();
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === 'sending') return;
+    if (![name, email, subject, message].every(value => value.trim())) {
       showToast('Please fill out all required fields.');
       return;
     }
-    event.preventDefault();
-    window.location.href = 'mailto:' + personalInfo.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft);
+    setStatus('sending');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 25000);
+    try {
+      // Public form identifier issued by FormSubmit for use in a form action.
+      const response = await fetch('https://formsubmit.co/ajax/a1c1d9cfc2ce8be3807c0e4f658b37e6', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(), email: email.trim(),
+          _subject: 'Portfolio Contact: ' + subject.trim(),
+          message: message.trim()
+        }),
+        signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, 'true'].includes(result?.success)) {
+        setStatus('failed');
+        return;
+      }
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+      setStatus('sent');
+    } catch {
+      setStatus('failed');
+    } finally {
+      window.clearTimeout(timeout);
+    }
   };
 
   return (
@@ -47,7 +77,7 @@ export default function Contact() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 through-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            Got an opening, a freelance proposal, or a general engineering query? Write your message below and send it from your email app.
+            Got an opening, a freelance proposal, or a general engineering query? Send me a message below.
           </p>
         </div>
 
@@ -144,7 +174,8 @@ export default function Contact() {
                 Send a Message
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} onChange={() => setStatus("idle")}>
+                <fieldset disabled={status === "sending"} className="space-y-4 min-w-0">
                   {/* Name field */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -211,17 +242,22 @@ export default function Contact() {
                   <div className="pt-2">
                     <button
                       type="submit"
-
+                      disabled={status === "sending"}
                       className="w-full h-11 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 hover:from-blue-500 hover:to-cyan-400 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-500/25 flex items-center justify-center space-x-2 group transition-all"
                     >
-                      <span>Open email draft</span>
+                      <span>{status === 'sending' ? 'Sending...' : 'Submit'}</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    Press Send in your email app to finish. If it does not open, copy your message and email {personalInfo.email}.
-                  </p>
+                </fieldset>
+                <div role="status" aria-live="polite" className="text-sm leading-relaxed">
+                  {status === 'sent' && <p className="mt-4 text-emerald-300">Thanks! Your message was accepted for delivery.</p>}
+                  {status === 'failed' && <p className="mt-4 text-rose-200">
+                    Delivery could not be confirmed. Your message is still here. Email{' '}
+                    <a className="underline break-all" href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}>{personalInfo.email}</a> directly.
+                  </p>}
+                </div>
               </form>
 
             </div>

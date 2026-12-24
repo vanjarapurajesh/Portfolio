@@ -227,10 +227,10 @@ export default function Hero() {
               {/* Radial gradient backing overlay */}
               <div className="absolute inset-0 rounded-full overflow-hidden">
                 <img
-                  src="/programmer_avatar_1781713336528.jpg"
+                  src="/rajesh.webp"
                   alt={personalInfo.name}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover select-none pointer-events-none scale-[1.35] hover:scale-[1.45] transition-transform duration-500 origin-center"
+                  className="w-full h-full object-cover select-none pointer-events-none scale-[1.035] transition-transform duration-500 origin-center"
                 />
               </div>
             </div>

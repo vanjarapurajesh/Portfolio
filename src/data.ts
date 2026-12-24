@@ -63,7 +63,8 @@ export const experienceList: Experience[] = [
     organization: 'Maincrafts Technology (Remote)',
     duration: 'Aug 2026 – Sep 2026',
     responsibilities: [
-      'Applied machine learning concepts to practical projects and used Python to solve programming problems.'
+      'Worked on practical AI and machine learning projects, translating concepts from the internship into Python programs.',
+      'Used Python to break project requirements into smaller programming tasks and work through the logic behind each solution.'
     ]
   },
   {
@@ -71,8 +72,8 @@ export const experienceList: Experience[] = [
     organization: 'CodSoft (Remote)',
     duration: 'Nov 2025 – Dec 2025',
     responsibilities: [
-      'Built Python applications during a four-week virtual internship.',
-      'Completed five or more programming tasks and debugged the applications to improve their functionality.'
+      'Completed 5+ programming assignments during a four-week virtual internship, building small applications in Python.',
+      'Debugged the applications by comparing their output with the expected behavior and correcting the logic behind errors.'
     ]
   },
   {
@@ -80,8 +81,9 @@ export const experienceList: Experience[] = [
     organization: 'SmartBridge Educational Services (Remote)',
     duration: 'May 2025 – Aug 2025',
     responsibilities: [
-      'Deployed and tested web applications using EC2, S3, Lambda, DynamoDB and CloudWatch.',
-      'Identified 10+ application and performance issues and managed 100+ test records.'
+      'Deployed and tested web applications on Amazon EC2, using S3 for storage and AWS Lambda for serverless tasks.',
+      'Managed 100+ test records in DynamoDB to check how applications stored and retrieved data.',
+      'Used CloudWatch to monitor application behavior during testing. Across the internship, I identified 10+ functionality and performance issues.'
     ]
   }
 ];

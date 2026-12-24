@@ -413,3 +413,82 @@ body {
     .skill-tile:hover ul {transform:translateZ(12px)}
   }
 }
+
+/* Internship timeline and one-time scroll entrances */
+@media screen {
+  .milestone {position:relative}
+  .milestone-node {
+    position:absolute;top:0;left:-42px;display:grid;place-items:center;
+    width:34px;height:34px;color:#83efff;border-radius:50%;background:linear-gradient(140deg,#17446a,#081a34);
+    border:1px solid #60cbff99;box-shadow:0 0 0 5px #0d192e,0 0 24px #1698ff42;
+  }
+  @media (min-width:768px){.milestone-node{left:-66px}}
+  .timeline {border-image:linear-gradient(transparent,#51e5ff 12%,#428aff 80%,transparent) 1}
+  .milestone h4 {color:#88deff;line-height:1.6}
+  .milestone li {line-height:1.65}
+  .milestone li > span:first-child {margin-top:0;line-height:1.8;font-size:inherit}
+  .work-link {display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#82edff;margin-top:18px;padding-block:8px;font-weight:600}
+  .work-link svg {flex:none}
+  .work-link:hover {color:white}
+  @media (max-width:639px){.milestone .glass {padding:18px}.milestone h3{line-height:1.4}}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes lift-glass {
+    from {opacity:.4;translate:0 22px;rotate:x -7deg}
+    to {opacity:1;translate:0 0;rotate:x 0deg}
+  }
+  @keyframes trace {from {scale:0 1} to {scale:1 1}}
+  @keyframes beacon {from {scale:.85;opacity:.9} to {scale:1.95;opacity:0}}
+  @keyframes slide-in {from {opacity:.2;translate:-12px 0}}
+  h2.entered,.entered.glass,.entered.milestone .glass {
+    animation:lift-glass .58s cubic-bezier(.17,.75,.28,1) backwards;
+  }
+  h2.entered + .h-1 {animation:trace .6s .14s ease-out backwards}
+  .entered .milestone-node::after {
+    content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #54edff;
+    animation:beacon 1s ease-out 2 forwards;
+  }
+  .entered.milestone li {animation:slide-in .42s .1s ease-out backwards}
+  .entered.milestone li:nth-child(2) {animation-delay:.19s}
+  .entered.milestone li:nth-child(3) {animation-delay:.28s}
+  .work-link svg,.milestone-node,.milestone .glass {transition:transform .32s,box-shadow .32s,border-color .32s}
+  .work-link:hover svg {transform:translate(3px,-3px)}
+  @media (hover:hover){
+    .milestone:hover .milestone-node {transform:rotate(-12deg) scale(1.12)}
+    .milestone:hover .glass {transform:perspective(1200px) rotateX(1.6deg) translateY(-3px)}
+    #home a[title] svg {transition:transform .3s}
+    #home a[title]:hover svg {transform:perspective(160px) rotateY(30deg) scale(1.2)}
+  }
+}
+
+@media screen {
+  #home .profile-glow {border-color:#8feeff;box-shadow:0 0 0 5px #091627,0 0 0 6px #8eeaff75,0 0 52px #048df244}
+  #home .profile-glow img {scale:1.035}
+  #home .orbit {z-index:-1}
+  .related-example {margin-top:18px;padding:14px 0 0;border-top:1px solid #99dfff30;font-size:14px;line-height:1.7;color:#b7cce6}
+  #skills .skill-grid {max-width:980px;margin-inline:auto}
+  #skills .skill-tile {flex-basis:calc(50% - 9px)}
+  #skills h3 {flex-wrap:nowrap;line-height:1.25}
+  #skills h3 svg {flex:none}
+  #skills .skill-tile:nth-child(3) svg,#skills .skill-tile:nth-child(4) svg {color:#a9bfff;background:linear-gradient(140deg,#364d96,#142447)}
+  #skills .skill-tile:nth-child(n+5) svg {color:#84ffdc;background:linear-gradient(140deg,#145460,#122441)}
+  @media(max-width:740px){#skills .skill-tile{flex-basis:100%}}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  main {overflow-x:clip}
+  @keyframes side-entry {
+    from {opacity:.2;translate:var(--arrival,-64px) 12px;rotate:y var(--turn,8deg)}
+    to {opacity:1;translate:0 0;rotate:y 0deg}
+  }
+  .entered.glass:nth-child(even),.milestone:nth-child(even),#skills .skill-tile:nth-child(even) {--arrival:64px;--turn:-8deg}
+  #skills .skill-tile {animation:none}
+  .entered.glass,.entered.milestone .glass,#skills.entered .skill-tile {
+    animation:side-entry .68s cubic-bezier(.16,.8,.22,1) backwards;
+  }
+  #skills.entered .skill-tile:nth-child(n+3){animation-delay:.1s}
+  #skills.entered .skill-tile:nth-child(n+5){animation-delay:.2s}
+  @media(max-width:740px) {
+    main .entered.glass,main .milestone,#skills .skill-tile {--arrival:-22px}
+    main .entered.glass:nth-child(even),main .milestone:nth-child(even),#skills .skill-tile:nth-child(even) {--arrival:22px}
+  }
+}

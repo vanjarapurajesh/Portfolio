@@ -1,5 +1,11 @@
-import { Briefcase, Calendar, CheckSquare, Zap } from 'lucide-react';
+import { ArrowUpRight, Calendar, Cloud, Code, Brain } from 'lucide-react';
 import { experienceList } from '../data';
+
+const details = [
+  { icon: Brain, label: 'Applied machine learning', link: 'California-House-Price-Predictor', action: 'Related project · California house price prediction' },
+  { icon: Code, label: 'Python development', link: 'CODSOFT', action: 'View CodSoft projects' },
+  { icon: Cloud, label: 'Deployment and monitoring' },
+];
 
 export default function Experience() {
   return (
@@ -16,21 +22,18 @@ export default function Experience() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            My internships covered AWS deployment, Python development and applied machine learning.
+            I started with AWS deployments, built and debugged Python applications, then applied Python to machine learning projects.
           </p>
         </div>
 
         {/* Timeline Container */}
-        <div className="relative border-l border-white/10 ml-4 md:ml-10 pl-6 md:pl-12 py-4 space-y-12">
+        <div className="timeline relative border-l border-white/10 ml-4 md:ml-10 pl-6 md:pl-12 py-4 space-y-12">
           
-          {/* Animated pulsing node indicator */}
-          <div className="absolute -left-[11px] top-7 w-5 h-5 rounded-full bg-slate-950 border-2 border-blue-500 flex justify-center items-center shadow-lg shadow-blue-500/25">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping absolute" />
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-          </div>
-
-          {experienceList.map((job) => (
-            <div key={job.organization} className="group">
+          {experienceList.map((job, index) => {
+            const { icon: Icon, label, link, action } = details[index];
+            return (
+            <div key={job.organization} className="group milestone">
+              <span aria-hidden="true" className="milestone-node"><Icon size={16}/></span>
               
               {/* Job Header Meta */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 mb-6">
@@ -55,13 +58,12 @@ export default function Experience() {
               {/* Glass Details Card */}
               <div className="glass p-6 sm:p-8 rounded-2xl shadow-inner border border-white/10 hover:border-white/20 transition-colors">
                 <h4 className="text-xs font-mono font-bold tracking-widest text-[#E2E8F0] uppercase mb-4 flex items-center">
-                  <Zap className="w-3.5 h-3.5 text-blue-400 mr-2" />
-                  Core Responsibilities & Milestones
+                  {label}
                 </h4>
 
                 <ul className="space-y-4">
                   {job.responsibilities.map((resp, idx) => (
-                    <li key={idx} className="flex items-start text-xs sm:text-sm leading-relaxed text-slate-300">
+                    <li key={idx} className="flex items-start text-sm sm:text-base leading-relaxed text-slate-300">
                       <span className="text-cyan-400 mr-3 mt-1.5 shrink-0 font-bold text-xs select-none">
                         •
                       </span>
@@ -69,10 +71,15 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
+                {index === 0 && <p className="related-example">In a separate project, I trained a linear regression model on California housing data and evaluated its predictions using MAE, RMSE and R².</p>}
+                {link && <a className="work-link" href={'https://github.com/vanjarapurajesh/' + link} target="_blank" rel="noopener noreferrer">
+                  {action}<ArrowUpRight size={16} aria-hidden="true"/>
+                </a>}
               </div>
 
             </div>
-          ))}
+          );
+          })}
 
         </div>
 

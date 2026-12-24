@@ -3,10 +3,10 @@ import { Code, Server, Cloud, Database, BarChart3, GitBranch } from 'lucide-reac
 
 const groups = [
   { title: 'Programming', icon: Code, items: ['Python', 'SQL', 'Java', 'JavaScript'], area: 'Development' },
-  { title: 'Data & ML', icon: BarChart3, items: ['NumPy', 'pandas', 'scikit-learn'], area: 'Data' },
-  { title: 'Backend', icon: Server, items: ['Flask', 'REST APIs'], area: 'Development' },
+  { title: 'Backend & APIs', icon: Server, items: ['Flask', 'REST APIs'], area: 'Development' },
+  { title: 'Data & machine learning', icon: BarChart3, items: ['NumPy', 'pandas', 'scikit-learn'], area: 'Data' },
   { title: 'Databases', icon: Database, items: ['MySQL', 'Amazon DynamoDB'], area: 'Data' },
-  { title: 'AWS', icon: Cloud, items: ['EC2', 'S3', 'Lambda', 'CloudWatch'], area: 'Cloud & tools' },
+  { title: 'Cloud · AWS', icon: Cloud, items: ['EC2', 'S3', 'Lambda', 'CloudWatch'], area: 'Cloud & tools' },
   { title: 'Developer tools', icon: GitBranch, items: ['Git', 'GitHub', 'Linux'], area: 'Cloud & tools' }
 ];
 
@@ -24,7 +24,7 @@ export default function Skills() {
             <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}</button>
           )}
         </div>
-        <div className="skill-grid" aria-live="polite">
+        <div key={filter} className="skill-grid" aria-live="polite">
           {groups.filter(g => filter === 'All' || filter === g.area).map(({title, icon: Icon, items}) =>
             <article key={title} className="glass skill-tile">
               <h3 className="font-display"><Icon aria-hidden="true" />{title}</h3>

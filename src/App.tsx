@@ -45,6 +45,20 @@ export default function App() {
     }
   };
 
+  useEffect(() => {
+    if (isLoading || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('entered');
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -3% 0px' });
+    document.querySelectorAll('main section:not(#home) h2, .milestone, #skills, main section:not(#experience, #skills, #home) .glass')
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, [isLoading]);
+
   if (isLoading) {
     return <LoadingScreen onComplete={() => setIsLoading(false)} />;
   }

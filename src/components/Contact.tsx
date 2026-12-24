@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react';
-import { Mail, Phone, MapPin, Copy, Check, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Copy, Check, Send } from 'lucide-react';
 import { personalInfo } from '../data';
 
 export default function Contact() {
@@ -8,7 +8,6 @@ export default function Contact() {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
 
-  const [formState, setFormState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copiedType, setCopiedType] = useState<'email' | 'phone' | null>(null);
 
@@ -24,37 +23,10 @@ export default function Contact() {
     setTimeout(() => setToastMessage(null), 5000);
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (formState === 'loading') return;
+  const handleSubmit = (event: FormEvent) => {
     if (![name,email,subject,message].every(value => value.trim())) {
+      event.preventDefault();
       showToast('Please fill out all required fields.');
-      return;
-    }
-
-    setFormState('loading');
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message, website: new FormData(e.currentTarget).get('website') }),
-        signal: AbortSignal.timeout(18000)
-      });
-      const result = await response.json();
-      if (response.ok && result.accepted === true) {
-        setFormState('success');
-
-        setName('');
-        setEmail('');
-        setSubject('');
-        setMessage('');
-      } else {
-        throw new Error('Delivery failed');
-      }
-    } catch (err) {
-      setFormState('error');
-
     }
   };
 
@@ -168,27 +140,9 @@ export default function Contact() {
                 Send a Message
               </h3>
 
-              {formState === 'success' ? (
-                <div role="status" className="text-center py-8">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-5 text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
-                    <CheckCircle2 className="w-8 h-8 animate-bounce" />
-                  </div>
-                  <h4 className="font-display font-extrabold text-white text-base mb-2">
-                    Message submitted
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-400 font-light max-w-sm mx-auto mb-6">
-                    Thank you for getting in touch. Your message was accepted for delivery.
-                  </p>
-                  <button
-                    onClick={() => setFormState('idle')}
-                    className="px-5 py-2.5 rounded-xl border border-slate-800 text-xs text-slate-300 hover:text-white"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
+              <form onSubmit={handleSubmit} action={`https://formsubmit.co/${import.meta.env.VITE_FORMSUBMIT_EMAIL?.trim() || personalInfo.email}`} method="post" target="_blank" rel="noopener" className="space-y-4">
+                  <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
+                  <input type="hidden" name="_subject" value={`Portfolio Contact: ${subject}`} />
                   {/* Name field */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -198,7 +152,7 @@ export default function Contact() {
                       <input
                         type="text"
                         required
-                        value={name} maxLength={100}
+                        name="name" value={name} maxLength={100}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="John Doe"
                         className="w-full text-xs sm:text-sm bg-slate-950/60 border border-white/10 rounded-xl p-3 text-white focus:border-cyan-400 focus:ring-0"
@@ -213,7 +167,7 @@ export default function Contact() {
                       <input
                         type="email"
                         required
-                        value={email} maxLength={254}
+                        name="email" value={email} maxLength={254}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="john@example.com"
                         className="w-full text-xs sm:text-sm bg-slate-950/60 border border-white/10 rounded-xl p-3 text-white focus:border-cyan-400 focus:ring-0"
@@ -229,7 +183,7 @@ export default function Contact() {
                     <input
                       type="text"
                       required
-                      value={subject} maxLength={150}
+                      name="subject" value={subject} maxLength={150}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Opportunity / Project Collaboration"
                       className="w-full text-xs sm:text-sm bg-slate-950/60 border border-white/10 rounded-xl p-3 text-white focus:border-cyan-400 focus:ring-0"
@@ -244,7 +198,7 @@ export default function Contact() {
                     <textarea
                       required
                       rows={5}
-                      value={message} maxLength={5000}
+                      name="message" value={message} maxLength={5000}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Type your message here..."
                       className="w-full text-xs sm:text-sm bg-slate-950/60 border border-white/10 rounded-xl p-3 text-white focus:border-cyan-400 focus:ring-0"
@@ -255,35 +209,19 @@ export default function Contact() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      disabled={formState === 'loading'}
+
                       className="w-full h-11 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 hover:from-blue-500 hover:to-cyan-400 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-500/25 flex items-center justify-center space-x-2 group transition-all"
                     >
-                      {formState === 'loading' ? (
-                        <>
-                          <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin mr-1.5" />
-                          <span>Delivering Message...</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Send Message</span>
-                          <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </>
-                      )}
+                      <span>Send Message</span>
+                      <Send className="w-4 h-4" />
                     </button>
                   </div>
 
-                  {formState === 'error' && (
-                    <div className="flex items-center space-x-2 text-rose-400 bg-rose-950/25 border border-rose-950 rounded-lg p-2.5 mt-4 text-xs font-mono">
-                      <AlertCircle className="w-4 h-4" />
-                      <span role="alert" className="break-words">
-                        We could not confirm delivery. Your message is still here.{' '}
-                        <a className="underline text-cyan-300" href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + '\n\n' + name + ' | ' + email)}`}>Open your email app</a>
-                        {' '}or email {personalInfo.email}.
-                      </span>
-                    </div>
-                  )}
-                </form>
-              )}
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Complete your submission in the new tab. If it doesn't open,{' '}
+                    <a className="underline text-cyan-300" href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + '\n\n' + name + ' | ' + email)}`}>send by email</a>.
+                  </p>
+              </form>
 
             </div>
           </div>

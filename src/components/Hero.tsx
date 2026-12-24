@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Github, Linkedin, ArrowRight, FileText, Terminal, Sparkles, Cloud, Shield } from 'lucide-react';
+import { Github, Linkedin, ArrowRight, FileText, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data';
 
 function useDepth() {
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
-    const portrait = document.querySelector<HTMLElement>('.depth-stage');
     let active: HTMLElement | null = null;
     let frame = 0;
     function reset() {
@@ -16,15 +15,14 @@ function useDepth() {
     }
     function track(event: PointerEvent) {
       if (!motion.matches || event.pointerType === 'touch' || !(event.target instanceof Element)) return;
-      const el = event.target.closest('#home') ? portrait :
-        event.target.closest<HTMLElement>('.skill-tile, #projects .glass');
+      const el = event.target.closest<HTMLElement>('.skill-tile, #projects .glass');
       if (active !== el) reset();
       if (!el) return;
       active = el;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const rect = el.getBoundingClientRect();
-        const limit = el === portrait ? 13 : 4;
+        const limit = 4;
         const angle = (n: number) => Math.min(1,Math.max(-1,n)) * limit + 'deg';
         el.style.setProperty('--yaw',angle((event.clientX - rect.left) * 2 / rect.width - 1));
         el.style.setProperty('--pitch',angle(1 - (event.clientY - rect.top) * 2 / rect.height));
@@ -192,48 +190,15 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Profile/Image Graphic Right */}
-        <div className="depth-stage lg:col-span-5 flex justify-center items-center order-1 lg:order-2 relative">
-          
-          {/* Animated floating tech bubbles around profile */}
-          <div className="absolute top-4 left-6 z-20 animate-float bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-blue-500/30 flex items-center space-x-1.5 shadow-lg select-none">
-            <div className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-            <span className="font-mono text-xs font-semibold text-blue-200">Python</span>
-          </div>
-
-          <div className="absolute bottom-12 left-2 z-20 animate-float-delayed bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-cyan-500/30 flex items-center space-x-1.5 shadow-lg select-none">
-            <Cloud className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="font-mono text-xs font-semibold text-cyan-200">AWS</span>
-          </div>
-
-          <div className="absolute top-1/2 right-0 z-20 animate-float bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-blue-500/30 flex items-center space-x-1.5 shadow-lg select-none">
-            <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="font-mono text-xs font-semibold text-slate-200">Flask</span>
-          </div>
-
-          <div className="absolute top-12 right-12 z-20 animate-float-delayed bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-slate-700/80 flex items-center space-x-1.5 shadow-lg select-none">
-            <Github className="w-3.5 h-3.5 text-slate-300" />
-            <span className="font-mono text-xs font-semibold text-slate-300">GitHub</span>
-          </div>
-
-          {/* Profile Circle Frame */}
-          <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full flex justify-center items-center">
-            <div aria-hidden="true" className="orbit"><span /></div>
-            <div aria-hidden="true" className="orbit orbit-alt"><span /></div>
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 opacity-20 blur-2xl animate-pulse" style={{ animationDuration: '4s' }} />
-
-            {/* Glowing Border Circle */}
-            <div className="absolute inset-0 rounded-full border-2 profile-glow">
-              {/* Radial gradient backing overlay */}
-              <div className="absolute inset-0 rounded-full overflow-hidden">
-                <img
-                  src="/rajesh.webp"
-                  alt={personalInfo.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover select-none pointer-events-none scale-[1.035] transition-transform duration-500 origin-center"
-                />
-              </div>
-            </div>
+        <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2 relative">
+          <div className="relative rounded-full overflow-hidden border-2 border-cyan-200/50 shadow-xl">
+            <img
+              src="/rajesh.webp"
+              alt={personalInfo.name}
+              width="800"
+              height="800"
+              className="w-full h-full object-cover scale-[1.035]"
+            />
           </div>
         </div>
       </div>

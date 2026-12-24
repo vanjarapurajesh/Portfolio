@@ -125,3 +125,124 @@ body {
     cursor: none;
   }
 }
+
+/* Portfolio finish — keep the existing grid, artwork and component structure. */
+@media screen {
+  #app-main-content { overflow-x: clip }
+  #app-main-content :is(h2,h3) { text-wrap: balance }
+  #app-main-content h2 { letter-spacing: -.035em }
+  #app-main-content section:not(#resume-sheet) p.text-slate-400 {
+    color: #afc1d8;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+  #main-header nav button { font-weight: 600; letter-spacing: .012em }
+  #main-header nav button.text-cyan-400 {
+    background: linear-gradient(120deg,#2563eb29,#06b6d419);
+    box-shadow: inset 0 0 0 1px #67e8f92e;
+  }
+  :is(button,a,input,textarea):focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 4px;
+  }
+  #home::before, #home::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #home::before {
+    background: radial-gradient(ellipse 45% 62% at 74% 50%,#0b91bb21,transparent),
+                radial-gradient(ellipse 50% 80% at 8% 30%,#2563eb16,transparent);
+  }
+  #home::after {
+    background-image: linear-gradient(#82dcff0b 1px,transparent 1px),
+                      linear-gradient(90deg,#82dcff0b 1px,transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(ellipse 48% 57% at 74% 50%,black,transparent);
+  }
+  #home .order-2 { container-type:inline-size; min-width:0 }
+  #home h1 { font-size:clamp(1.4rem,4.6cqi,2rem); line-height:1.2; font-weight:500; color:#dceaff }
+  #home h1 span {
+    display:block;
+    margin-top:.18em;
+    font-size:min(9cqi,4rem);
+    font-weight:700;
+    letter-spacing:-.048em;
+    background-image:linear-gradient(110deg,#8bbbff 0%,#58c5ff 38%,#62f1fb 65%,#5c9cff);
+  }
+  #home .glass {
+    background:linear-gradient(110deg,#2563eb22,#0891b216);
+    border-color:#60cfff40;
+    box-shadow:inset 0 1px #ffffff0a;
+  }
+  #home .glass span {color:#bce9ff}
+  #home p {margin-top:1rem;font-weight:400}
+  #home .order-2 > .mt-10 {margin-top:1.8rem}
+  #home button:first-child {
+    background:linear-gradient(116deg,#2459db,#087ba9 65%,#2051c3) 0% 50% / 165% 100%;
+    box-shadow:inset 0 1px 1px #ffffff59,0 8px 28px #1465ee35;
+    transition:background-position .4s,box-shadow .3s,translate .2s;
+  }
+  #home button:first-child:hover { background-position:100% 50%;box-shadow:inset 0 1px #ffffff55,0 9px 32px #117fdb55 }
+  #home button+button,#home a[title] {
+    border-color:#87bbf43b;
+    background:linear-gradient(150deg,#233b59a1,#0c172bad);
+    box-shadow:inset 0 1px #ffffff0a;
+  }
+  #home :is(button+button,a[title]):hover { border-color:#5ddfff88 }
+  #cursor-blink {animation:caret-blink 1.1s steps(2,end) infinite;width:2px;height:1.4em}
+  @keyframes caret-blink {50% {opacity:.12}}
+  /* Fine instrument marks frame the existing avatar and floating badges. */
+  .profile-glow::before,.profile-glow::after {
+    content:"";position:absolute;border-radius:50%;pointer-events:none;
+  }
+  .profile-glow::before {
+    inset:-6%;
+    border:1px solid #76ddff38;
+    box-shadow:0 0 0 12px #61dfff05,0 0 65px #0188db1a;
+    background:repeating-conic-gradient(#8ee9ff75 0deg .42deg,transparent .42deg 5deg);
+    mask-image:radial-gradient(closest-side,transparent 96%,black 96%);
+  }
+  .profile-glow::after {
+    inset:-12%;
+    background:conic-gradient(from 28deg,transparent,#48e0ff 18%,transparent 18.2% 48%,#468fff 69%,transparent 69.2%);
+    mask-image:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px));
+  }
+  #home .order-1 > .absolute {
+    background:linear-gradient(135deg,#203653f5,#101e34f5);
+    box-shadow:0 7px 20px #03081542,inset 0 1px #ffffff12;
+    border-color:#67cfff54;
+  }
+  section:not(#home) .glass {
+    background:linear-gradient(145deg,#2234519e,#111e35b5);
+    border-color:#93c5fd28;
+    box-shadow:inset 0 1px #ffffff08,0 12px 30px -20px #020617ba;
+  }
+  #projects .glass > div:first-child {
+    height:auto; min-height:12.5rem; padding-block:1.5rem 4rem;
+    background-image:radial-gradient(ellipse at 50% 0%,#0ea5e926,transparent 74%);
+  }
+  #projects .glass > div:first-child > .absolute.inset-0 {opacity:.55}
+  #projects .glass > div:first-child > .bottom-3 {white-space:nowrap}
+  @media (hover:hover) {
+    section:not(#home) .glass:hover {
+      border-color:#64d4ff66;
+      box-shadow:inset 0 1px #d2f3ff14,0 14px 36px -20px #020617,0 0 20px #1e86ff0c;
+    }
+  }
+  @media (max-width:1023px) {
+    #home::after {mask-image:radial-gradient(ellipse 66% 40% at 50% 24%,black,transparent)}
+    #home .grid {row-gap:3.5rem}
+    #home .order-1 {width:100%;max-width:420px;justify-self:center}
+    #home .order-1 > .relative {width:min(65vw,19rem);height:auto;aspect-ratio:1}
+    #home .order-1 > .absolute {padding:.32rem .62rem}
+    #home .order-1 > .right-12 {right:3%;top:9%}
+    #home .order-1 > .left-6 {left:2%}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html {scroll-behavior:auto}
+    #home *,#main-header *,main .glass {animation:none!important;transition:none!important}
+    main .glass-hover:hover {transform:none}
+  }
+}
